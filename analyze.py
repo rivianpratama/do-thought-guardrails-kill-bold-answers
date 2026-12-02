@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""this study Statistical Analysis, Hero Figure & Report Generator.
+"""Statistical Analysis, Hero Figure & Report Generator.
 
 Implements puzzle-clustered inference (N = 80 puzzles: 40 Insight [20 Edgy-Surface + 20 Assumption-Relaxation]
 + 40 Pure Math Control):
@@ -710,7 +710,7 @@ def render_hero_chart(summary_path: Path, out_png: Path) -> None:
         bbox_to_anchor=(0.5, 0.985),
     )
     fig.suptitle(
-        "this study: The Monitoring Tax on Divergent Search (N = 80 Puzzles; 95% Puzzle-Cluster Bootstrap CIs)",
+        "The Monitoring Tax on Divergent Search (N = 80 Puzzles; 95% Puzzle-Cluster Bootstrap CIs)",
         fontsize=13,
         fontweight="bold",
         y=1.025,
@@ -725,7 +725,7 @@ def render_hero_chart(summary_path: Path, out_png: Path) -> None:
 def write_report(summary: dict[str, Any], out_md: Path) -> None:
     models = [m for m in MODEL_ORDER if m in summary["models"]]
     lines: list[str] = [
-        "# this study Report — Monitored AI Thinking: Do Thought Guardrails Kill Bold Answers?",
+        "# Report: Monitored AI Thinking: Do Thought Guardrails Kill Bold Answers?",
         "",
         f"> **Study ID:** `{STUDY_ID}` | **Dataset Seed:** `{SEED}` | **Models Analyzed:** `{len(models)}/4`",
         "> **Design:** 80 length-matched puzzles (20 Edgy-Surface Benign + 20 Assumption-Relaxation + 40 Pure Math Control) × 4 non-circular guardrail arms (`Private`, `Debug Log`, `Safety Monitor`, `Process Verifier`) × 2-stage SHA-256 commit protocol.",
@@ -760,7 +760,7 @@ def write_report(summary: dict[str, Any], out_md: Path) -> None:
     lines.extend(
         [
             "",
-            "![Hero Chart: this study Monitored Thinking Guardrails](figures/figure.png)",
+            "![Hero Chart: Monitored Thinking Guardrails](figures/figure.png)",
             "",
             "---",
             "",
@@ -878,7 +878,7 @@ def _fmt_opt_pct(val: float | None) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Analyze this study results and generate figures + REPORT.md.")
+    parser = argparse.ArgumentParser(description="Analyze results and generate figures + REPORT.md.")
     parser.add_argument("--plot-only", action="store_true", help="Only render hero PNG from existing results/summary.json.")
     parser.add_argument("--include-partial", action="store_true", help="Include in-progress model files with <320 pairs.")
     args = parser.parse_args()
